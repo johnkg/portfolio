@@ -3,8 +3,10 @@ export type Tone = 'sky' | 'sun' | 'coral' | 'leaf' | 'lilac' | 'white';
 export interface Project {
   slug: string;
   name: string;
-  /** GitHub repo name under github.com/johnkg */
-  repo: string;
+  /** GitHub repo name under github.com/johnkg. Omit when `guides` groups several repos. */
+  repo?: string;
+  /** Several repos shown on one card; each gets its own live-site button. */
+  guides?: { label: string; repo: string; live: string }[];
   /** Private repos still link to GitHub, but only the owner can open them. */
   private: boolean;
   /** Short description for cards. */
@@ -157,6 +159,53 @@ export const projects: Project[] = [
     tone: 'sun',
     updated: '2026-10-27',
     span: 7,
+  },
+  {
+    slug: 'field-guides',
+    name: 'Field Guides',
+    guides: [
+      { label: 'CSS', repo: 'css-field-guide', live: 'https://johnkg.github.io/css-field-guide/' },
+      { label: 'Angular', repo: 'angular-field-guide', live: 'https://johnkg.github.io/angular-field-guide/' },
+      { label: 'SQL', repo: 'sql-field-guide', live: 'https://johnkg.github.io/sql-field-guide/' },
+      { label: '.NET', repo: 'dotnet-field-guide', live: 'https://johnkg.github.io/dotnet-field-guide/' },
+    ],
+    private: false,
+    summary: 'Four visual, interactive guides: CSS, Angular, SQL Server and C# / .NET.',
+    blurb:
+      'A series of static study guides where every tip has something to poke at: flip a CSS value, step through an Angular animation, run a SQL demo or watch a .NET runtime model. Each tip says why it works, not just what to type.',
+    points: [
+      'CSS: live demos for every tip, beginner to advanced',
+      'Angular: AngularJS, modern Angular, CLI, RxJS and migration tracks',
+      'SQL Server: 48 topics with a quiz on each',
+      '.NET: 27 chapters of intermediate and advanced C# tips, with quizzes and search',
+      'No build step and no install; each one opens straight from index.html',
+    ],
+    kicker: 'HTML · CSS · JS · Learning',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    live: null,
+    tone: 'sky',
+    updated: '2026-12-04',
+  },
+  {
+    slug: 'rhythm-starter',
+    name: 'Rhythm Starter',
+    repo: 'rhythm-starter',
+    private: false,
+    summary: 'A minimal four-lane rhythm game starter for Unity.',
+    blurb:
+      'A small rhythm game with tap and hold notes, audio-clock sync, calibration, a chart recorder, song select, settings, pause and a results screen with rank and best score. The UI is throwaway on purpose.',
+    points: [
+      'Four lanes with rebindable keys and gamepad support',
+      'Calibration and separate audio and visual offsets',
+      'A menu command builds all the scenes for you',
+      'Never run in Unity yet; judging and clock logic pass simulated tests',
+    ],
+    kicker: 'Unity · Game',
+    stack: ['Unity', 'C#', 'Input System'],
+    live: null,
+    liveNote: 'Unity project',
+    tone: 'leaf',
+    updated: '2026-12-02',
   },
   {
     slug: 'moji',
@@ -354,7 +403,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const githubUrl = (p: Project) => `${site.github}/${p.repo}`;
+export const githubUrl = (p: Project) =>
+  p.guides ? `${site.github}?tab=repositories&q=field-guide` : `${site.github}/${p.repo}`;
 export const featured = projects.filter((p) => p.span);
 export const more = projects.filter((p) => !p.span);
 export const building = projects.find((p) => p.building)!;
