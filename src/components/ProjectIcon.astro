@@ -55,6 +55,20 @@ const { slug, size = 56 } = Astro.props;
       <path d="M16 48L22 34L30 42Z" fill="#E8553A"></path>
     </>
   )}
+  {slug === 'field-guides' && (
+    <>
+      <path d="M14 14H32V50H14Z" fill="#BFDBFE"></path>
+      <path d="M32 14H50V50H32Z" fill="#FFFFFF"></path>
+      <path d="M20 24H26M20 32H26M38 24H44M38 32H44"></path>
+    </>
+  )}
+  {slug === 'rhythm-starter' && (
+    <>
+      <path d="M20 12V52M32 12V52M44 12V52" stroke-width="2"></path>
+      <rect x="15" y="20" width="10" height="8" rx="3" fill="#34D399"></rect>
+      <rect x="39" y="34" width="10" height="8" rx="3" fill="#FFC94A"></rect>
+    </>
+  )}
   {slug === 'moji' && (
     <>
       <rect x="14" y="12" width="36" height="40" rx="6" fill="#FFD3C9"></rect>

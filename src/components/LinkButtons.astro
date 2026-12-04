@@ -22,7 +22,13 @@ const { project } = Astro.props;
       <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.500 7V5a2.500 2.500 0 0 1 5 0v2"/></svg>
     )}
   </a>
-  {project.live ? (
+  {project.guides ? (
+    project.guides.map((g) => (
+      <a class="btn btn-live" href={g.live} target="_blank" rel="noopener" aria-label={`Open the ${g.label} field guide`}>
+        {g.label} <span aria-hidden="true">↗</span>
+      </a>
+    ))
+  ) : project.live ? (
     <a class="btn btn-live" href={project.live} target="_blank" rel="noopener" aria-label={`Open ${project.name} webpage`}>
       Live site <span aria-hidden="true">↗</span>
     </a>
