@@ -1,0 +1,42 @@
+---
+import { url } from '../../lib/url';
+import ProjectCard from './ProjectCard.astro';
+import { projects, building, site } from '../../data/projects';
+---
+  <section class="hero" aria-label="Introduction">
+    <img class="range" src={url('/range.png')} alt="" />
+    <div class="wrap">
+      <div class="eyebrow">Software developer</div>
+      <h1>Joseph Ko Gaw<span>.</span></h1>
+      <p>I build apps, games, and developer tools with Flutter, C#, and TypeScript.</p>
+      <a class="btn" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <div class="wrap">
+    <section id="work">
+      <div class="section-head">
+        <h2>Selected projects</h2>
+        <a href="#more">All projects ({projects.length}) ↓</a>
+      </div>
+      <div class="gallery">
+        {projects.filter(p => p.artwork).map(project => <ProjectCard project={project} />)}
+      </div>
+    </section>
+    <section id="more">
+      <h2>All projects</h2>
+      {projects.map((p,i) => (
+        <a class="row" href={url('/projects/'+p.slug+'/')}>
+          <small>{String(i+1).padStart(2,'0')}</small>
+          <strong>{p.name}</strong>
+          <span>{p.kicker}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </section>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I’m Joseph. I like building things that explain how they work. My chess app shows why a move works, and my Sudoku solver walks through a puzzle one technique at a time.</p>
+      <p>Right now I’m building <a href={url('/projects/'+building.slug+'/')}>{building.name}</a>, a local marketplace for finding skilled tradespeople.</p>
+      <a href={site.github}>Find me on GitHub <span class="external" aria-hidden="true">→</span></a>
+    </section>
+  </div>

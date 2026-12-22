@@ -1,0 +1,62 @@
+---
+import { url } from '../lib/url';
+import ProjectIcon from './ProjectIcon.astro';
+import LinkButtons from './LinkButtons.astro';
+import { type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  next: Project;
+  pixel?: boolean;
+}
+const { project, next, pixel } = Astro.props;
+const updated = new Date(project.updated).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+---
+
+  <article class:list={["detail", { wrap: pixel }]}>
+    <a class="back" href={url('/#work')}>← All projects</a>
+    <header class={`tile tone-${project.tone} detail-head`}>
+      {pixel && project.artwork ? <img width="144" height="120" src={url("/"+project.artwork+".png")} alt="" /> : <ProjectIcon slug={project.slug} size={88} />}
+      <div>
+        <div class="badges">
+          <span class="kicker">{project.kicker}</span>
+          {project.building && <span class="badge badge-build">Being built</span>}
+          {project.private && <span class="badge">Private repo</span>}
+        </div>
+        <h1>{project.name}</h1>
+        <p class="lead">{project.summary}</p>
+      </div>
+    </header>
+
+    <div class="detail-body">
+      <div class="tile">
+        <h2>About</h2>
+        <p>{project.blurb}</p>
+        <ul class="points">
+          {project.points.map((pt) => <li>{pt}</li>)}
+        </ul>
+      </div>
+      <aside class="tile tone-white">
+        <h2>Details</h2>
+        <dl class="facts">
+          <dt>Built with</dt>
+          <dd class="chips">{project.stack.map((s) => <span class="chip">{s}</span>)}</dd>
+          <dt>Last updated</dt>
+          <dd>{updated}</dd>
+          <dt>Repository</dt>
+          <dd>{project.private ? 'Private' : 'Public'}</dd>
+        </dl>
+        <LinkButtons project={project} />
+        {project.private && <p class="note">The GitHub link opens only for the repo owner.</p>}
+      </aside>
+    </div>
+
+    <a class="tile next" href={url(`/projects/${next.slug}/`)}>
+      <span class="eyebrow">Next project</span>
+      <span class="next-name">{next.name} →</span>
+    </a>
+  </article>
