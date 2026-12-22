@@ -1,48 +1,68 @@
 ---
 import { url } from '../lib/url';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/nunito';
-import '../styles/global.css';
-import { site } from '../data/projects';
+import { defaultTheme } from '../themes/config';
+import Original from '../themes/original/Layout.astro';
+import Pixel from '../themes/pixel/Layout.astro';
+import originalCss from '../themes/original/style.css?url';
+import pixelCss from '../themes/pixel/style.css?url';
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+const themes = {
+  original: { layout: Original, css: originalCss, icon: url('/favicon.svg') },
+  pixel: { layout: Pixel, css: pixelCss, icon: url('/pixel.svg') },
+};
+const alternate = defaultTheme === 'original' ? 'pixel' : 'original';
+const DefaultLayout = themes[defaultTheme].layout;
+const AlternateLayout = themes[alternate].layout;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={defaultTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" href={themes[defaultTheme].icon} data-alt={themes[alternate].icon} />
+    <link rel="stylesheet" href={themes[defaultTheme].css} data-alt={themes[alternate].css} />
+    <script define:vars={{ alternate }}>
+      // Select the stylesheet before paint. The default page also works without JS.
+      if (new URLSearchParams(location.search).get('theme') === alternate) {
+        document.documentElement.dataset.theme = alternate;
+        document.documentElement.style.visibility = 'hidden';
+        for (const link of document.querySelectorAll('link[data-alt]')) link.href = link.dataset.alt;
+      }
+    </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="wrap">
-      <header class="site-header">
-        <a class="logo" href={url('/')}>
-          <img src={url('/favicon.svg')} alt="" width="40" height="40" />
-          {site.name}
-        </a>
-        <nav aria-label="Main" class="nav">
-          <a href={url('/#work')}>Projects</a>
-          <a href={url('/#more')}>More</a>
-          <a href="#contact" class="nav-cta">Say hi</a>
-        </nav>
-      </header>
-      <main id="main"><slot /></main>
-      <footer id="contact" class="site-footer">
-        <p>Want to build something fun?</p>
-        <div class="links">
-          <a class="btn btn-ink" href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
-          {site.email && <a class="btn btn-ink" href={`mailto:${site.email}`}>{site.email}</a>}
-        </div>
-      </footer>
-    </div>
+    <DefaultLayout><slot name={defaultTheme} /></DefaultLayout>
+    <template id="alternate" data-theme={alternate}>
+      <AlternateLayout><slot name={alternate} /></AlternateLayout>
+    </template>
+    <script is:inline>
+      const template = document.getElementById('alternate');
+      const theme = new URLSearchParams(location.search).get('theme');
+      if (theme === template.dataset.theme) {
+        document.body.replaceChildren(template.content);
+        document.documentElement.style.visibility = '';
+      }
+      // Keep the choice local to this tab, including links opened in new tabs.
+      if (theme === document.documentElement.dataset.theme) {
+        for (const link of document.querySelectorAll('a[href^="/"]')) {
+          const destination = new URL(link.href);
+          if (destination.origin !== location.origin) continue;
+          destination.searchParams.set('theme', theme);
+          link.href = destination.href;
+        }
+      }
+    </script>
   </body>
 </html>

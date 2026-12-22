@@ -25,12 +25,12 @@ const { project } = Astro.props;
   {project.guides ? (
     project.guides.map((g) => (
       <a class="btn btn-live" href={g.live} target="_blank" rel="noopener" aria-label={`Open the ${g.label} field guide`}>
-        {g.label} <span aria-hidden="true">↗</span>
+        {g.label} <span class="external" aria-hidden="true">→</span>
       </a>
     ))
   ) : project.live ? (
     <a class="btn btn-live" href={project.live} target="_blank" rel="noopener" aria-label={`Open ${project.name} webpage`}>
-      Live site <span aria-hidden="true">↗</span>
+      Live site <span class="external" aria-hidden="true">→</span>
     </a>
   ) : (
     <span class="btn btn-off" title={project.liveNote ? `${project.liveNote}: no public webpage` : 'No live webpage yet'}>

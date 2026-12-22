@@ -1,0 +1,21 @@
+---
+import { url } from '../../lib/url';
+import { site } from '../../data/projects';
+---
+<a class="skip" href="#main">Skip to content</a>
+    <header class="wrap site-header">
+      <a class="logo" href={url('/')}>
+        <img src={url('/pixel.svg')} alt="" width="34" height="32" />
+        johnkg
+      </a>
+      <nav aria-label="Main">
+        <a href={url('/#work')}>Projects</a>
+        <a href={url('/#about')}>About</a>
+        <a href={site.github}>GitHub <span class="external" aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap site-footer">
+      <span>© {site.name}</span>
+      <a href="#">Back to top ↑</a>
+    </footer>

@@ -26,6 +26,7 @@ export interface Project {
   building?: boolean;
   /** Bento width (of 12 columns) in the featured grid. Omit for the compact grid. */
   span?: number;
+  artwork?: string;
 }
 
 export const site = {
@@ -38,6 +39,7 @@ export const site = {
 export const projects: Project[] = [
   {
     slug: 'chess-technique-teacher',
+    artwork: 'knight',
     name: 'Chess Technique Teacher',
     repo: 'chess_solver',
     private: false,
@@ -100,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bus-escape',
+    artwork: 'bus',
     name: 'Bus Escape',
     repo: 'bus-escape-game',
     private: false,
@@ -121,6 +124,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'grow-buddy',
+    artwork: 'sprout',
     name: 'Grow Buddy',
     repo: 'grow-buddy',
     private: false,
